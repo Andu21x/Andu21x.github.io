@@ -4,7 +4,7 @@
 <title>Leonard Dascalete — QA Automation Engineer &amp; Product Co-Founder</title>
 <meta name="description" content="QA Lead at KAL ATM Software and co-founder of Robycal. Banking systems, test automation and mobile engineering in Bucharest, Romania.">
 <meta property="og:image" content="https://andu21x.github.io/leonard-color.jpg">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=dock-1">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=cue-1">
 </head><body id="top">
 <header><div class="wrap"><a class="brand" href="#top" aria-label="Leonard Dascalete home">LD<span>.</span></a>
 <nav><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
@@ -76,6 +76,15 @@
 <div role="status"></div>
 <div class="choices"><a class="button" id="gmail" target="_blank" rel="noopener noreferrer">Open Gmail ↗</a><a class="button" id="mail">Open mail app</a></div>
 </dialog>
+<script>
+const cue=document.querySelector('.scroll-cue');
+function updateCue(){
+  cue.classList.toggle('away', window.scrollY>12);
+}
+updateCue();
+window.addEventListener('scroll',updateCue,{passive:true});
+window.addEventListener('pageshow',updateCue);
+</script>
 <script>
 const requestLink=document.querySelector('.cv');
 const modal=document.querySelector('#request');
