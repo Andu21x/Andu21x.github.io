@@ -149,3 +149,13 @@ dialog [role=status]{min-height:34px;padding:6px 0;font-size:13px}
 .demo-toggle:hover svg{background:var(--green)}
 .demo-toggle:focus-visible{outline:2px solid var(--ink)}
 .demo-toggle.playing .play,.demo-toggle:not(.playing) .pause{display:none}
+/* Carry the footer colour through Safari's bottom safe area. */
+html{background:#faf9f4}
+body.footer-visible{background:#123d32}
+header,main{background:#faf9f4}
+header{padding-top:env(safe-area-inset-top,0px)}
+footer{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+@media(max-width:760px){footer{padding-bottom:calc(54px + env(safe-area-inset-bottom,0px))}}
+@media(orientation:landscape){
+ .wrap{max-width:calc(100% - 2 * max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)))}
+}

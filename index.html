@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Leonard Dascalete — QA Automation Engineer &amp; Product Co-Founder</title>
 <meta name="description" content="QA Lead at KAL ATM Software and co-founder of Robycal. Banking systems, test automation and mobile engineering in Bucharest, Romania.">
 <meta property="og:image" content="https://andu21x.github.io/leonard-color.jpg">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=meals-1">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=inline-5">
 </head><body id="top">
 <header><div class="wrap"><a class="brand" href="#top" aria-label="Leonard Dascalete home">LD<span>.</span></a>
 <nav><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
@@ -45,7 +45,7 @@
 <small>TypeScript · React · NativeScript · Firebase · Node.js</small></article>
 <article>
 <div class="visual mac">
-<video muted playsinline loop preload="metadata" poster="cursor-poster.jpg" aria-label="Cursor Helper demo. Right-click, then move left onto the glowing icon to open the menu." src="cursor-helper.mp4"></video>
+<video id="cursor-demo" autoplay muted playsinline loop preload="auto" poster="cursor-poster.jpg" aria-label="Cursor Helper demo. Right-click, then move left onto the glowing icon to open the menu." src="cursor-helper.mp4"></video>
 <button type="button" class="demo-toggle" aria-label="Play Cursor Helper demo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="play" d="M4 2v12l10-6Z"/><path class="pause" d="M3 2h4v12H3zm6 0h4v12H9z"/></svg></button>
 </div>
 <h3>Cursor Helper</h3><b>Independent project · macOS</b>
@@ -85,6 +85,9 @@ function showLocalTime(){
   setTimeout(showLocalTime,60000-Date.now()%60000);
 }
 showLocalTime();
+new IntersectionObserver(([entry])=>{
+  document.body.classList.toggle("footer-visible",entry.isIntersecting);
+}).observe(document.querySelector("footer"));
 const cue=document.querySelector('.scroll-cue');
 function updateCue(){
   cue.classList.toggle('away', window.scrollY>12);
@@ -133,23 +136,31 @@ function updateToggle(){
 }
 demo.addEventListener("play",updateToggle);
 demo.addEventListener("pause",updateToggle);
-toggle.addEventListener("click",()=>{
-  if(demo.paused){manualPause=false;demo.play().catch(updateToggle)}
-  else {manualPause=true;demo.pause()}
-});
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let visible=false, manualPause=false;
+demo.muted=true;
+demo.autoplay=false;
 function playback(){
-  if(!visible || document.hidden){demo.pause();return}
-  if(!reducedMotion.matches && !manualPause)demo.play().catch(()=>{});
+  demo.autoplay=visible && !document.hidden && !manualPause && !reducedMotion.matches;
+  if(!visible || document.hidden || manualPause){demo.pause();return}
+  if(demo.autoplay)demo.play().catch(updateToggle);
 }
-demo.addEventListener('pause',()=>{if(visible && !document.hidden)manualPause=true});
-demo.addEventListener('play',()=>{manualPause=false});
+toggle.addEventListener('click',()=>{
+  manualPause=!demo.paused;
+  demo.autoplay=!manualPause && !reducedMotion.matches;
+  if(manualPause)demo.pause();
+  else demo.play().catch(updateToggle);
+});
 new IntersectionObserver(([entry])=>{
-  visible=entry.intersectionRatio>=0.5;
+  visible=entry.isIntersecting;
   playback();
-},{threshold:0.5}).observe(demo);
+},{threshold:0}).observe(demo);
 document.addEventListener('visibilitychange',playback);
-reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches)demo.pause();else playback()});
+window.addEventListener('pageshow',playback);
+reducedMotion.addEventListener('change',()=>{
+  demo.autoplay=!manualPause && !reducedMotion.matches;
+  if(reducedMotion.matches)demo.pause();
+  else playback();
+});
 </script>
 </body></html>
