@@ -4,7 +4,7 @@
 <title>Leonard Dascalete — QA Automation Engineer &amp; Product Co-Founder</title>
 <meta name="description" content="QA Lead at KAL ATM Software and co-founder of Robycal. Banking systems, test automation and mobile engineering in Bucharest, Romania.">
 <meta property="og:image" content="https://andu21x.github.io/leonard-color.jpg">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=mobile-1">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=local-1">
 </head><body id="top">
 <header><div class="wrap"><a class="brand" href="#top" aria-label="Leonard Dascalete home">LD<span>.</span></a>
 <nav><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
@@ -13,13 +13,14 @@
 <section class="hero wrap">
 <div class="intro"><div class="label"><i></i> QA Automation Engineer</div>
 <h1>Leonard<br>Dascalete<em>.</em></h1>
+<div class="location"><span class="flag" role="img" aria-label="Romania"></span>Bucharest<time id="bucharest" aria-label="Local time in Bucharest"></time></div>
 <p>I lead QA for ATM software at <strong>KAL</strong> and co-founded <strong>Robycal</strong>, an iOS fitness and nutrition app. I’m passionate about improving how we test software so every release works better for the people who use it.</p>
 <div class="actions"><a class="button" href="#projects">View projects <span>↓</span></a>
 <a class="cv" href="mailto:leonarddascalete@gmail.com?subject=CV%20request&amp;body=Hi%20Leonard%2C%0D%0A%0D%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20learn%20more%20about%20your%20experience.%20Could%20you%20please%20send%20me%20your%20CV%3F%0D%0A%0D%0AThank%20you%21"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6l9 7 9-7"/></svg>Request CV</a></div>
 <a class="scroll-cue" href="#experience" aria-label="Scroll to experience"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
 <div class="portrait"><img src="leonard-color.jpg" alt="Leonard Dascalete" fetchpriority="high">
 <img loading="lazy" src="leonard-hover.jpg" alt="Leonard smiling">
-<svg class="stamp" viewBox="0 0 120 120" role="img" aria-label="Bucharest, Romania"><circle cx="60" cy="60" r="60" fill="#d0ed94"/><defs><path id="ring" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs><text><textPath href="#ring" textLength="268">BUCHAREST • ROMANIA • </textPath></text><g stroke="currentColor" stroke-width="7"><path id="star" d="M60 30v60M30 60h60"/><use href="#star" transform="rotate(45 60 60)"/></g></svg></div>
+</div>
 </section>
 <div class="band"><div class="wrap stats">
 <div>110<span>+</span><small>Releases supported</small></div>
@@ -74,6 +75,15 @@
 <div class="choices"><a class="button" id="gmail" target="_blank" rel="noopener noreferrer">Open Gmail ↗</a><a class="button" id="mail">Open mail app</a></div>
 </dialog>
 <script>
+const localClock=document.getElementById("bucharest");
+const localTime=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Bucharest",hour:"2-digit",minute:"2-digit"});
+function showLocalTime(){
+  const now=new Date();
+  localClock.dateTime=now.toISOString();
+  localClock.textContent=localTime.format(now);
+  setTimeout(showLocalTime,60000-Date.now()%60000);
+}
+showLocalTime();
 const cue=document.querySelector('.scroll-cue');
 function updateCue(){
   cue.classList.toggle('away', window.scrollY>12);
