@@ -101,7 +101,7 @@ dialog p{font-size:15px;margin-bottom:12px}
 .field,.choices{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .field{font-size:14px;font-weight:600;margin-top:8px}
 .field button{text-decoration:underline;text-underline-offset:3px}
-dialog input,dialog textarea{display:block;width:100%;border:1px solid #becdc3;border-radius:10px;padding:10px;font-family:inherit;font-size:15px;line-height:1.45;color:var(--ink);background:white;resize:vertical}
+dialog input,dialog textarea{display:block;width:100%;border:1px solid #becdc3;border-radius:10px;padding:10px;font-family:inherit;font-size:16px;line-height:1.45;color:var(--ink);background:white;resize:vertical}
 dialog [role=status]{min-height:34px;padding:6px 0;font-size:13px}
 .choices .button{flex:1;padding:12px 4px;font-size:14px}
 .choices .button:last-child{background:transparent;color:var(--green);border:1px solid}
