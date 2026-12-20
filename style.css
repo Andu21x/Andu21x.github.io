@@ -47,7 +47,7 @@ time{display:block;color:#54685e;font-size:14px;margin-top:8px}
 .phones>*{width:27%;border-radius:15% / 7%;box-shadow:0 12px 28px #15273c35}
 .phones>*{border:clamp(2px,.3vw,5px) solid #171925;flex:none;transform:rotate(-5deg);aspect-ratio:393/852;overflow:hidden}
 .phones a:last-child{transform:rotate(5deg)}
-.phones img{width:100%;height:100%;display:block}
+.phones picture,.phones img{width:100%;height:100%;display:block}
 .mac{position:relative;background:#e2e4f6}
 .mac video{display:block;width:100%;height:100%;object-fit:contain}
 .cards p{margin:14px 0}
@@ -179,8 +179,16 @@ details[open] summary .arrow{transform:rotate(-90deg)}
 .scroll-cue .arrow.down{transform:none}
 .scroll-cue .arrow path{transform:rotate(90deg);transform-origin:center}
 @media(max-width:450px){.choices .button{gap:4px;font-size:13px}.choices .arrow{width:15px;height:15px}}
-#screenshot{border:none;background:none;max-width:96vw;max-height:96vh;max-height:96dvh;width:fit-content;padding:0;overflow:visible}
+#screenshot{--height:min(83vh,198vw);--height:min(83dvh,198vw);border:none;background:none;width:auto;height:var(--height);max-width:92vw;max-height:none;aspect-ratio:var(--shot-ratio);padding:0;overflow:visible}
 #screenshot::backdrop{background:#071d19ed}
-#screenshot img{display:block;width:auto;max-width:92vw;height:83vh;height:83dvh;object-fit:contain;border-radius:12px;cursor:zoom-in}
+#screenshot a,#screenshot img{display:grid;place-items:center;width:100%;height:100%;border-radius:12px;color:white}
+#screenshot img{object-fit:contain;cursor:zoom-in}
+.shot-status{position:absolute;inset:0;display:grid;place-items:center;color:white;pointer-events:none}
 #screenshot button{position:absolute;right:0;bottom:100%;width:42px;height:42px;line-height:1;font-size:30px;color:white}
-@media(max-height:650px){#screenshot img{height:74vh;height:74dvh}}
+@media(max-height:650px){#screenshot{--height:74vh;--height:74dvh}}
+@media(prefers-reduced-motion:no-preference){
+ #screenshot img{animation:show-shot .2s ease-out}
+ @keyframes show-shot{from{opacity:0;transform:scale(.986)}to{opacity:1;transform:scale(1)}}
+}
+.phones a,#screenshot a{-webkit-tap-highlight-color:transparent}
+.phones a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
