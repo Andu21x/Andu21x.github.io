@@ -95,9 +95,6 @@ h2{margin-bottom:32px}
 .stats div:nth-child(3){font-size:clamp(31px,3.8vw,52px)}
 @media(max-width:760px){.stats div:nth-child(3){font-size:clamp(27px,8vw,44px);padding:0}}
 @media(max-width:360px){h1{font-size:48px}}
-.portrait-hover{position:absolute;inset:0;opacity:0;pointer-events:none}
-@media (any-hover:hover){.portrait:hover .portrait-hover{opacity:1}}
-@media (prefers-reduced-motion:no-preference){.portrait-hover{transition:opacity .18s ease}}
 dialog{width:min(92%,480px);background:#faf9f4;color:var(--ink);border:0;border-radius:22px;padding:clamp(20px,5vw,34px);max-height:92dvh}
 dialog::backdrop{background:#09261ecc}
 dialog button{font:inherit;color:var(--green);cursor:pointer;background:none;border:none;padding:6px 0}
@@ -112,7 +109,7 @@ dialog [role=status]{min-height:34px;padding:6px 0;font-size:13px}
 .choices .button:last-child{background:transparent;color:var(--green);border:1px solid}
 @media(max-width:365px){.choices{display:grid;grid-template-columns:1fr}}
 .band{position:relative}
-.scroll-cue{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--ink);box-shadow:0 3px 12px #123d321c}
+.scroll-cue{display:grid;place-items:center;margin-top:32px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--ink);box-shadow:0 3px 12px #123d321c}
 .scroll-cue:hover{background:#e2ffae}
 .scroll-cue:focus-visible{outline:3px solid #69985a;outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){
@@ -120,3 +117,10 @@ dialog [role=status]{min-height:34px;padding:6px 0;font-size:13px}
  @keyframes invite-scroll{0%,55%,100%{transform:translateY(-2px)}30%{transform:translateY(4px)}}
 }
 @media(max-width:760px){.hero{padding-bottom:54px}.stats{padding-top:42px}}
+
+@media(max-width:760px){
+ .portrait{width:min(18%,105px);top:52px;right:3%}
+ .portrait img{aspect-ratio:1;border-radius:50% 50% 3px 3px}
+ .scroll-cue{margin:28px auto 0}
+ .hero{padding-bottom:24px}
+}
