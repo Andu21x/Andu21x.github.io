@@ -72,9 +72,9 @@ nav{order:3;justify-content:space-between;width:100%;margin:16px 0 0;gap:0}
 .hero,.row,.cards,.item{display:flex;flex-direction:column;align-items:stretch;gap:26px}
 .hero{padding:42px 0;position:relative}
 h1{font-size:clamp(53px,12.7vw,87px);margin:26px 0 30px}
-.portrait{position:absolute;width:31%;right:0;top:80px}
-.portrait img{border-radius:50%;aspect-ratio:1}
-.stamp{width:40%;bottom:-10%;left:-6%}
+.portrait{position:absolute;width:min(28%,148px);right:0;top:72px}
+.portrait img+img{display:none}
+.stamp{width:34%;bottom:3%;left:-7%}
 .intro p{max-width:none;font-size:16px}
 .actions{gap:24px}.cv{font-size:14px}
 .stats{grid-template-columns:1fr 1fr;row-gap:32px;padding:34px 0}
@@ -89,7 +89,7 @@ h2{margin-bottom:32px}
 .item span{grid-row:2;grid-column:1}
 .links{gap:14px;font-size:14px}
 }
-@media(max-width:380px){.actions{gap:14px}.actions .button{padding:12px;gap:6px}.portrait{width:27%;top:91px}.label{font-size:10px}}
+@media(max-width:380px){.actions{gap:14px}.actions .button{padding:12px;gap:6px}.portrait{width:25%;top:83px}.label{font-size:10px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
 .stats div+div{padding-left:clamp(16px,3vw,42px)}
 .stats div:nth-child(3){font-size:clamp(31px,3.8vw,52px)}
@@ -129,14 +129,12 @@ dialog [role=status]{min-height:34px;padding:6px 0;font-size:13px}
 }
 @media(max-width:760px){
  .stats{padding-top:42px}
- .portrait{width:min(18%,105px);top:52px;right:3%}
- .portrait img{aspect-ratio:1;border-radius:50% 50% 3px 3px}
  .hero{min-height:calc(100svh - 122px);padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
  .scroll-cue{width:44px;height:44px}
 }
 @media(max-width:760px) and (max-height:690px){
  .hero{padding-top:22px}
- .portrait{top:32px}
+ .portrait{top:48px;width:min(25%,137px)}
  .actions{margin-top:16px}
  h1{margin:18px 0}
 }
