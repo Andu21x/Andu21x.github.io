@@ -95,3 +95,6 @@ h2{margin-bottom:32px}
 .stats div:nth-child(3){font-size:clamp(31px,3.8vw,52px)}
 @media(max-width:760px){.stats div:nth-child(3){font-size:clamp(27px,8vw,44px);padding:0}}
 @media(max-width:360px){h1{font-size:48px}}
+.portrait-hover{position:absolute;inset:0;opacity:0;pointer-events:none}
+@media (any-hover:hover){.portrait:hover .portrait-hover{opacity:1}}
+@media (prefers-reduced-motion:no-preference){.portrait-hover{transition:opacity .18s ease}}
