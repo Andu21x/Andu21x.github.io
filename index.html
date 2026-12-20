@@ -4,12 +4,7 @@
 <title>Leonard Dascalete — QA Automation Engineer &amp; Product Co-Founder</title>
 <meta name="description" content="QA Lead at KAL ATM Software and co-founder of Robycal. Banking systems, test automation and mobile engineering in Bucharest, Romania.">
 <meta property="og:image" content="https://andu21x.github.io/leonard-color.jpg">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=portrait-2">
-<style>
-.portrait-hover{position:absolute;inset:0;opacity:0;pointer-events:none}
-@media (any-hover:hover){.portrait:hover .portrait-hover{opacity:1}}
-@media (prefers-reduced-motion:no-preference){.portrait-hover{transition:opacity .18s ease}}
-</style>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=scroll-3">
 </head><body id="top">
 <header><div class="wrap"><a class="brand" href="#top" aria-label="Leonard Dascalete home">LD<span>.</span></a>
 <nav><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
@@ -18,14 +13,14 @@
 <section class="hero wrap">
 <div class="intro"><div class="label"><i></i> QA Automation Engineer</div>
 <h1>Leonard<br>Dascalete<em>.</em></h1>
-<p>I lead QA for ATM software at <strong>KAL</strong> and co-founded <strong>Robycal</strong>, an iOS fitness and nutrition app. I focus on what happens when a transaction stalls or a connection drops.</p>
+<p>I lead QA for ATM software at <strong>KAL</strong> and co-founded <strong>Robycal</strong>, an iOS fitness and nutrition app. I’m passionate about improving how we test software so every release works better for the people who use it.</p>
 <div class="actions"><a class="button" href="#projects">View projects <span>↓</span></a>
 <a class="cv" href="mailto:leonarddascalete@gmail.com?subject=CV%20request&amp;body=Hi%20Leonard%2C%0D%0A%0D%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20learn%20more%20about%20your%20experience.%20Could%20you%20please%20send%20me%20your%20CV%3F%0D%0A%0D%0AThank%20you%21"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6l9 7 9-7"/></svg>Request CV</a></div></div>
 <div class="portrait"><img src="leonard-color.jpg" alt="Leonard Dascalete" fetchpriority="high">
 <img class="portrait-hover" src="leonard-hover.jpg" alt="" fetchpriority="low">
 <svg class="stamp" viewBox="0 0 120 120" role="img" aria-label="Bucharest, Romania"><circle cx="60" cy="60" r="60" fill="#d0ed94"/><defs><path id="ring" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs><text><textPath href="#ring" textLength="268">BUCHAREST • ROMANIA • </textPath></text><g stroke="currentColor" stroke-width="7"><path id="star" d="M60 30v60M30 60h60"/><use href="#star" transform="rotate(45 60 60)"/></g></svg></div>
 </section>
-<div class="band"><div class="wrap stats">
+<div class="band"><a class="scroll-cue" href="#experience" aria-label="Scroll to experience"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><div class="wrap stats">
 <div>110<span>+</span><small>Releases supported</small></div>
 <div>2,500<span>+</span><small>Test cases maintained</small></div>
 <div>60<span>%→</span>96<span>%</span><small>Test coverage growth</small></div>
@@ -43,8 +38,8 @@
 <div class="cards">
 <article><div class="visual phones"><a href="robycal-home.png"><img loading="lazy" src="robycal-home.png" alt="View Robycal home screen with calories, macros and hydration"></a><a href="robycal-streak.png"><img loading="lazy" src="robycal-streak.png" alt="View Robycal Daily Streak and the Your Trail milestone map"></a></div>
 <h3>Robycal</h3><b>Software Engineer &amp; Co-Founder · 2025 – Present</b>
-<p>I built the iOS app and cloud workflows with my co-founder. I designed offline storage and retries so a dropped connection wouldn’t cost someone their workout or duplicate a meal.</p>
-<details><summary>How I tested recovery</summary><p>I checked what happened when requests were interrupted, the app restarted or a different account signed in. I also tested calculation boundaries across 337,000+ nutrition profile combinations and verified the structure of AI responses.</p></details>
+<p>I co-founded Robycal and built its iOS and cloud features alongside the tools to test them. I ran automated checks across <strong>337,000+ nutrition profile combinations</strong> and built a benchmarking tool to catch regressions in AI meal logging.</p>
+<details><summary>How I measured AI accuracy</summary><p>I compared versions of the meal assistant using the same food descriptions. On a benchmark of 27 branded food responses, I improved correct product matches from <strong>6 to 25</strong>. I also replayed 41 conversations to check that changes didn’t break existing behaviour.</p><p>On the backend, I tested how Firebase handled interrupted requests, duplicate submissions and account switches to keep each user’s meals and workouts consistent.</p></details>
 <small>TypeScript · React · NativeScript · Firebase · Node.js</small></article>
 <article><div class="visual mac"><img loading="lazy" src="studio.png" alt="Cursor Helper’s native macOS keyboard shortcut settings"></div>
 <h3>Cursor Helper</h3><b>Independent project · macOS</b>

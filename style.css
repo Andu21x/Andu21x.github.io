@@ -111,3 +111,12 @@ dialog [role=status]{min-height:34px;padding:6px 0;font-size:13px}
 .choices .button{flex:1;padding:12px 4px;font-size:14px}
 .choices .button:last-child{background:transparent;color:var(--green);border:1px solid}
 @media(max-width:365px){.choices{display:grid;grid-template-columns:1fr}}
+.band{position:relative}
+.scroll-cue{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--ink);box-shadow:0 3px 12px #123d321c}
+.scroll-cue:hover{background:#e2ffae}
+.scroll-cue:focus-visible{outline:3px solid #69985a;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .scroll-cue svg{animation:invite-scroll 1.6s ease-in-out 3}
+ @keyframes invite-scroll{0%,55%,100%{transform:translateY(-2px)}30%{transform:translateY(4px)}}
+}
+@media(max-width:760px){.hero{padding-bottom:54px}.stats{padding-top:42px}}
