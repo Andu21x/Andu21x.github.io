@@ -26,7 +26,8 @@ strong{color:var(--ink);font-weight:600}
 .actions .button{padding:15px 26px}
 .cv{gap:9px}
 .portrait{position:relative;width:96%;justify-self:end}
-.portrait img{display:block;width:100%;aspect-ratio:.86;object-fit:cover;object-position:center;border-radius:50% 50% 5px 5px / 43% 43% 5px 5px;}
+.portrait picture{display:block}
+.portrait img{display:block;width:100%;height:auto;background:#e8e8de;aspect-ratio:.86;object-fit:cover;object-position:center;border-radius:50% 50% 5px 5px / 43% 43% 5px 5px;}
 .band,footer{background:#123d32;color:#fff}
 .stats{display:grid;grid-template-columns:1fr 1.12fr 1.25fr 1.1fr;padding:44px 0}
 .stats div{font:clamp(36px,4.1vw,56px)/1 Georgia,serif;letter-spacing:-.05em;white-space:nowrap}
@@ -71,7 +72,7 @@ nav{order:3;justify-content:space-between;width:100%;margin:16px 0 0;gap:0}
 .hero{padding:42px 0;position:relative}
 h1{font-size:clamp(53px,12.7vw,87px);margin:26px 0 30px}
 .portrait{position:absolute;width:min(28%,148px);right:0;top:72px}
-.portrait img+img{display:none}
+.portrait picture+picture{display:none}
 .intro p{max-width:none;font-size:16px}
 .actions{gap:24px}.cv{font-size:14px}
 .stats{grid-template-columns:1fr 1fr;row-gap:32px;padding:34px 0}
