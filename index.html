@@ -4,7 +4,7 @@
 <title>Leonard Dascalete — QA Automation Engineer &amp; Product Co-Founder</title>
 <meta name="description" content="QA Lead at KAL ATM Software and co-founder of Robycal. Banking systems, test automation and mobile engineering in Bucharest, Romania.">
 <meta property="og:image" content="https://andu21x.github.io/leonard-color.jpg">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=pair-4">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=dock-1">
 </head><body id="top">
 <header><div class="wrap"><a class="brand" href="#top" aria-label="Leonard Dascalete home">LD<span>.</span></a>
 <nav><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
@@ -42,10 +42,16 @@
 <p>I co-founded Robycal and built its iOS and cloud features alongside the tools to test them. I ran automated checks across <strong>337,000+ nutrition profile combinations</strong> and built a benchmarking tool to catch regressions in AI meal logging.</p>
 <details><summary>How I measured AI accuracy</summary><p>I compared versions of the meal assistant using the same food descriptions. On a benchmark of 27 branded food responses, I improved correct product matches from <strong>6 to 25</strong>. I also replayed 41 conversations to check that changes didn’t break existing behaviour.</p><p>On the backend, I tested how Firebase handled interrupted requests, duplicate submissions and account switches to keep each user’s meals and workouts consistent.</p></details>
 <small>TypeScript · React · NativeScript · Firebase · Node.js</small></article>
-<article><div class="visual mac"><img loading="lazy" src="studio.png" alt="Cursor Helper’s native macOS keyboard shortcut settings"></div>
+<article>
+<div class="visual mac" tabindex="0" role="group" aria-label="Cursor Helper toolbar preview. Move the pointer, tap or use arrow keys to reposition the toolbar.">
+<svg class="trail" viewBox="0 0 300 100" aria-hidden="true"><path d="M5 77 C65 87 88 0 151 22 S143 91 127 62 S201 13 293 88" fill="none" stroke="#797296" stroke-dasharray="4 6" stroke-width="2" stroke-linecap="round"/></svg>
+<span class="dock"><img loading="lazy" src="cursor-helper.png" alt="Cursor Helper’s floating toolbar with voice, screen capture, typing and hint controls"></span>
+<svg class="pointer" viewBox="0 0 30 36" aria-hidden="true"><path d="M2 2L27 20L16 21L11 33Z" fill="#211e34" stroke="white" stroke-width="2.5" stroke-linejoin="round"/></svg>
+<span class="hint">Move your cursor or tap here</span>
+</div>
 <h3>Cursor Helper</h3><b>Independent project · macOS</b>
-<p>I built a native macOS tutor for software testing and development. I can select part of the screen, ask a question by voice and request a hint without leaving my editor.</p>
-<details><summary>How the tutor works</summary><p>Global shortcuts open a compact panel beside the pointer. The tutor tracks the current task and completed steps so follow-up questions have context. A separate general mode handles questions outside test engineering.</p></details>
+<p>I built a floating macOS toolbar that follows my cursor. When I’m debugging, I can point at a failing test, capture the relevant lines and ask a question by voice without switching windows.</p>
+<details><summary>How I designed the interaction</summary><p>I put voice, screen capture and typing side by side so I can switch between them mid-task. A short delay keeps the microphone from activating when the toolbar opens under the pointer. The tutor remembers earlier steps, so I can ask for another hint without repeating the problem.</p></details>
 <small>Swift · SwiftUI · AppKit · AVFoundation</small></article></div>
 <h3 class="earlier">Earlier projects</h3>
 <a class="item" href="https://github.com/Andu21x/Dissertation"><b>Farm planning app</b><span>Offline Android dissertation with weather data and local storage</span>↗</a>
@@ -100,5 +106,44 @@ modal.querySelectorAll('[data-copy]').forEach(button=>{
     }
   });
 });
+</script>
+<script>
+const preview=document.querySelector('.mac');
+const toolbar=preview.querySelector('.dock');
+let x=.55,y=.36;
+function placeToolbar(nextX,nextY){
+  const w=preview.clientWidth,h=preview.clientHeight;
+  const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
+  x=clamp(nextX,0,1);y=clamp(nextY,0,1);
+  const px=clamp(x*w,2,w-24),py=clamp(y*h,2,h-30);
+  const gap=preview.querySelector('.pointer').clientHeight+5;
+  const top=py+gap+toolbar.offsetHeight<h-8?py+gap:py-toolbar.offsetHeight-9;
+  preview.classList.add('tracking');
+  preview.style.setProperty('--x',px+'px');
+  preview.style.setProperty('--y',py+'px');
+  toolbar.style.left=clamp(px-toolbar.offsetWidth/2,8,w-toolbar.offsetWidth-8)+'px';
+  toolbar.style.top=top+'px';
+}
+function track(event){
+  const rect=preview.getBoundingClientRect();
+  placeToolbar((event.clientX-rect.left)/rect.width,(event.clientY-rect.top)/rect.height);
+}
+function resetToolbar(){
+  preview.classList.remove('tracking');
+  toolbar.style.removeProperty('left');
+  toolbar.style.removeProperty('top');
+  x=.55;y=.36;
+}
+preview.addEventListener('pointermove',event=>{if(event.pointerType!=='touch')track(event)});
+preview.addEventListener('pointerdown',track);
+preview.addEventListener('pointerleave',event=>{if(event.pointerType!=='touch')resetToolbar()});
+preview.addEventListener('pointercancel',resetToolbar);
+preview.addEventListener('blur',resetToolbar);
+preview.addEventListener('keydown',event=>{
+  if(event.key==='Escape')resetToolbar();
+  const step={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowDown:[0,.1],ArrowUp:[0,-.1]}[event.key];
+  if(step){event.preventDefault();placeToolbar(x+step[0],y+step[1])}
+});
+window.addEventListener('resize',resetToolbar);
 </script>
 </body></html>
