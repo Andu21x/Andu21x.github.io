@@ -179,3 +179,8 @@ details[open] summary .arrow{transform:rotate(-90deg)}
 .scroll-cue .arrow.down{transform:none}
 .scroll-cue .arrow path{transform:rotate(90deg);transform-origin:center}
 @media(max-width:450px){.choices .button{gap:4px;font-size:13px}.choices .arrow{width:15px;height:15px}}
+#screenshot{border:none;background:none;max-width:96vw;max-height:96vh;max-height:96dvh;width:fit-content;padding:0;overflow:visible}
+#screenshot::backdrop{background:#071d19ed}
+#screenshot img{display:block;width:auto;max-width:92vw;height:83vh;height:83dvh;object-fit:contain;border-radius:12px;cursor:zoom-in}
+#screenshot button{position:absolute;right:0;bottom:100%;width:42px;height:42px;line-height:1;font-size:30px;color:white}
+@media(max-height:650px){#screenshot img{height:74vh;height:74dvh}}

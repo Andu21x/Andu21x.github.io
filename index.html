@@ -43,7 +43,7 @@
 </section>
 <section class="wrap block" id="projects"><div class="label">02 &nbsp; / &nbsp; Projects</div><h2>Selected work</h2>
 <div class="cards">
-<article><div class="visual phones"><a href="robycal-dashboard.png"><template><img loading="lazy" decoding="async" fetchpriority="low" src="nutrition400.webp" srcset="nutrition200.webp 200w, nutrition400.webp 400w" sizes="(max-width:760px) 24vw, min(11.6vw, 148px)" alt="View Robycal’s home screen with daily nutrition totals, Full Breakfast and Pizza With Chicken"></template><noscript><img loading="lazy" decoding="async" fetchpriority="low" src="nutrition400.webp" srcset="nutrition200.webp 200w, nutrition400.webp 400w" sizes="(max-width:760px) 24vw, min(11.6vw, 148px)" alt="View Robycal’s home screen with daily nutrition totals, Full Breakfast and Pizza With Chicken"></noscript></a><a href="robycal-streak.png"><template><img loading="lazy" decoding="async" fetchpriority="low" src="streak400.webp" srcset="streak200.webp 200w, streak400.webp 400w" sizes="(max-width:760px) 24vw, min(11.6vw, 148px)" alt="View Robycal Daily Streak and the Your Trail milestone map"></template><noscript><img loading="lazy" decoding="async" fetchpriority="low" src="streak400.webp" srcset="streak200.webp 200w, streak400.webp 400w" sizes="(max-width:760px) 24vw, min(11.6vw, 148px)" alt="View Robycal Daily Streak and the Your Trail milestone map"></noscript></a></div>
+<article><div class="visual phones"><a href="robycal-dashboard.webp"><template><img loading="lazy" decoding="async" fetchpriority="low" src="nutrition400.webp" srcset="nutrition200.webp 200w, nutrition400.webp 400w" sizes="(max-width:760px) 24vw, min(11.6vw, 148px)" alt="View Robycal’s home screen with daily nutrition totals, Full Breakfast and Pizza With Chicken"></template><noscript><img loading="lazy" decoding="async" fetchpriority="low" src="nutrition400.webp" srcset="nutrition200.webp 200w, nutrition400.webp 400w" sizes="(max-width:760px) 24vw, min(11.6vw, 148px)" alt="View Robycal’s home screen with daily nutrition totals, Full Breakfast and Pizza With Chicken"></noscript></a><a href="robycal-streak.webp"><template><img loading="lazy" decoding="async" fetchpriority="low" src="streak400.webp" srcset="streak200.webp 200w, streak400.webp 400w" sizes="(max-width:760px) 24vw, min(11.6vw, 148px)" alt="View Robycal Daily Streak and the Your Trail milestone map"></template><noscript><img loading="lazy" decoding="async" fetchpriority="low" src="streak400.webp" srcset="streak200.webp 200w, streak400.webp 400w" sizes="(max-width:760px) 24vw, min(11.6vw, 148px)" alt="View Robycal Daily Streak and the Your Trail milestone map"></noscript></a></div>
 <h3>Robycal</h3><b>Software Engineer &amp; Co-Founder · 2025 – Present</b>
 <p>I co-founded Robycal and built its iOS and cloud features alongside the tools to test them. I ran automated checks across <strong>337,000+ nutrition profile combinations</strong> and built a benchmarking tool to catch regressions in AI meal logging.</p>
 <details><summary>How I measured AI accuracy<svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></summary><p>I compared versions of the meal assistant using the same food descriptions. On a benchmark of 27 branded food responses, I improved correct product matches from <strong>6 to 25</strong>. I also replayed 41 conversations to check that changes didn’t break existing behaviour.</p><p>On the backend, I tested how Firebase handled interrupted requests, duplicate submissions and account switches to keep each user’s meals and workouts consistent.</p></details>
@@ -70,6 +70,10 @@
 </main><footer id="contact"><div class="wrap"><div class="label">Contact</div><h2>Get in touch</h2>
 <a class="email" data-title="Get in touch" href="mailto:leonarddascalete@gmail.com?subject=Hello%20from%20your%20portfolio&amp;body=Hi%20Leonard%2C%0D%0A%0D%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect.%0D%0A%0D%0AWhen%20would%20be%20a%20good%20time%20to%20talk%3F">leonarddascalete@gmail.com <svg class="arrow out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
 <div class="links"><a href="https://www.linkedin.com/in/leonard-dascalete/">LinkedIn <svg class="arrow out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/Andu21x">GitHub <svg class="arrow out" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a href="#top">Back to top <svg class="arrow up" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div></div></footer>
+<dialog id="screenshot" aria-label="Robycal screenshot">
+<form method="dialog"><button aria-label="Close screenshot" autofocus>×</button></form>
+<a aria-label="Open full-size screenshot"><img alt=""></a>
+</dialog>
 <dialog id="request" aria-labelledby="request-title">
 <form method="dialog"><button class="close" aria-label="Close">×</button></form>
 <h3 id="request-title">Request my CV</h3>
@@ -157,6 +161,37 @@ const previews=new IntersectionObserver(([entry],observer)=>{
   observer.disconnect();
 },{rootMargin:'550px 0px'});
 previews.observe(phones);
+const viewer=document.querySelector('#screenshot');
+const fullLink=viewer.querySelector('a');
+const shot=viewer.querySelector('img');
+if(typeof viewer.showModal==='function'){
+  for(const link of phones.querySelectorAll('a')){
+    const full=new Image();
+    full.decoding='async';
+    function loadFull(){
+      if(!full.src)full.src=link.href;
+    }
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('pointerenter',loadFull);
+    link.addEventListener('focus',loadFull);
+    link.addEventListener('click',event=>{
+      const thumb=link.querySelector('img');
+      if(!thumb || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
+      event.preventDefault();
+      fullLink.href=link.href;
+      shot.alt=thumb.alt;
+      shot.src=thumb.currentSrc || thumb.src;
+      viewer.showModal();
+      loadFull();
+      full.decode().then(()=>{
+        if(viewer.open && fullLink.href===full.src)shot.src=full.src;
+      }).catch(()=>{full.removeAttribute('src')});
+    });
+  }
+  viewer.addEventListener('click',event=>{
+    if(event.target===viewer)viewer.close();
+  });
+}
 const demo=document.querySelector('.mac video');
 const toggle=document.querySelector(".demo-toggle");
 const loopImage=document.querySelector('.demo-loop');
