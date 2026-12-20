@@ -4,7 +4,7 @@
 <title>Leonard Dascalete — QA Automation Engineer &amp; Product Co-Founder</title>
 <meta name="description" content="QA Lead at KAL ATM Software and co-founder of Robycal. Banking systems, test automation and mobile engineering in Bucharest, Romania.">
 <meta property="og:image" content="https://andu21x.github.io/leonard-color.jpg">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=fast-1">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=fast-2">
 </head><body id="top">
 <header><div class="wrap"><a class="brand" href="#top" aria-label="Leonard Dascalete home">LD<span>.</span></a>
 <nav><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
@@ -43,7 +43,7 @@
 </section>
 <section class="wrap block" id="projects"><div class="label">02 &nbsp; / &nbsp; Projects</div><h2>Selected work</h2>
 <div class="cards">
-<article><div class="visual phones"><a href="robycal-dashboard.png"><img loading="lazy" decoding="async" fetchpriority="low" src="nutrition400.webp" srcset="nutrition200.webp 200w, nutrition400.webp 400w" sizes="(max-width:760px) 24vw, min(11.6vw, 148px)" alt="View Robycal’s home screen with daily nutrition totals, Full Breakfast and Pizza With Chicken"></a><a href="robycal-streak.png"><img loading="lazy" decoding="async" fetchpriority="low" src="streak400.webp" srcset="streak200.webp 200w, streak400.webp 400w" sizes="(max-width:760px) 24vw, min(11.6vw, 148px)" alt="View Robycal Daily Streak and the Your Trail milestone map"></a></div>
+<article><div class="visual phones"><a href="robycal-dashboard.png"><template><img loading="lazy" decoding="async" fetchpriority="low" src="nutrition400.webp" srcset="nutrition200.webp 200w, nutrition400.webp 400w" sizes="(max-width:760px) 24vw, min(11.6vw, 148px)" alt="View Robycal’s home screen with daily nutrition totals, Full Breakfast and Pizza With Chicken"></template><noscript><img loading="lazy" decoding="async" fetchpriority="low" src="nutrition400.webp" srcset="nutrition200.webp 200w, nutrition400.webp 400w" sizes="(max-width:760px) 24vw, min(11.6vw, 148px)" alt="View Robycal’s home screen with daily nutrition totals, Full Breakfast and Pizza With Chicken"></noscript></a><a href="robycal-streak.png"><template><img loading="lazy" decoding="async" fetchpriority="low" src="streak400.webp" srcset="streak200.webp 200w, streak400.webp 400w" sizes="(max-width:760px) 24vw, min(11.6vw, 148px)" alt="View Robycal Daily Streak and the Your Trail milestone map"></template><noscript><img loading="lazy" decoding="async" fetchpriority="low" src="streak400.webp" srcset="streak200.webp 200w, streak400.webp 400w" sizes="(max-width:760px) 24vw, min(11.6vw, 148px)" alt="View Robycal Daily Streak and the Your Trail milestone map"></noscript></a></div>
 <h3>Robycal</h3><b>Software Engineer &amp; Co-Founder · 2025 – Present</b>
 <p>I co-founded Robycal and built its iOS and cloud features alongside the tools to test them. I ran automated checks across <strong>337,000+ nutrition profile combinations</strong> and built a benchmarking tool to catch regressions in AI meal logging.</p>
 <details><summary>How I measured AI accuracy<svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></summary><p>I compared versions of the meal assistant using the same food descriptions. On a benchmark of 27 branded food responses, I improved correct product matches from <strong>6 to 25</strong>. I also replayed 41 conversations to check that changes didn’t break existing behaviour.</p><p>On the backend, I tested how Firebase handled interrupted requests, duplicate submissions and account switches to keep each user’s meals and workouts consistent.</p></details>
@@ -134,6 +134,15 @@ modal.querySelectorAll('[data-copy]').forEach(button=>{
 });
 </script>
 <script>
+const phones=document.querySelector('.phones');
+const previews=new IntersectionObserver(([entry],observer)=>{
+  if(!entry.isIntersecting)return;
+  for(const template of phones.querySelectorAll('template')){
+    template.replaceWith(template.content);
+  }
+  observer.disconnect();
+},{rootMargin:'550px 0px'});
+previews.observe(phones);
 const demo=document.querySelector('.mac video');
 const toggle=document.querySelector(".demo-toggle");
 const loopImage=document.querySelector('.demo-loop');
