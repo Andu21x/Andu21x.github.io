@@ -98,3 +98,16 @@ h2{margin-bottom:32px}
 .portrait-hover{position:absolute;inset:0;opacity:0;pointer-events:none}
 @media (any-hover:hover){.portrait:hover .portrait-hover{opacity:1}}
 @media (prefers-reduced-motion:no-preference){.portrait-hover{transition:opacity .18s ease}}
+dialog{width:min(92%,480px);background:#faf9f4;color:var(--ink);border:0;border-radius:22px;padding:clamp(20px,5vw,34px);max-height:92dvh}
+dialog::backdrop{background:#09261ecc}
+dialog button{font:inherit;color:var(--green);cursor:pointer;background:none;border:none;padding:6px 0}
+dialog .close{float:right;font-size:28px;line-height:1;padding:2px 6px}
+dialog p{font-size:15px;margin-bottom:12px}
+.field,.choices{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.field{font-size:14px;font-weight:600;margin-top:8px}
+.field button{text-decoration:underline;text-underline-offset:3px}
+dialog input,dialog textarea{display:block;width:100%;border:1px solid #becdc3;border-radius:10px;padding:10px;font-family:inherit;font-size:15px;line-height:1.45;color:var(--ink);background:white;resize:vertical}
+dialog [role=status]{min-height:34px;padding:6px 0;font-size:13px}
+.choices .button{flex:1;padding:12px 4px;font-size:14px}
+.choices .button:last-child{background:transparent;color:var(--green);border:1px solid}
+@media(max-width:365px){.choices{display:grid;grid-template-columns:1fr}}

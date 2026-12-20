@@ -58,4 +58,46 @@
 </main><footer id="contact"><div class="wrap"><div class="label">Contact</div><h2>Get in touch</h2>
 <a class="email" href="mailto:leonarddascalete@gmail.com">leonarddascalete@gmail.com ↗</a>
 <div class="links"><a href="https://www.linkedin.com/in/leonard-dascalete/">LinkedIn ↗</a><a href="https://github.com/Andu21x">GitHub ↗</a><a href="#top">Back to top ↑</a></div></div></footer>
+<dialog id="request" aria-labelledby="request-title">
+<form method="dialog"><button class="close" aria-label="Close">×</button></form>
+<h3 id="request-title">Request my CV</h3>
+<p>Open a draft and press Send, or copy the details into any email service.</p>
+<div class="field"><label for="recipient">To</label><button data-copy="recipient">Copy email</button></div>
+<input id="recipient" readonly value="leonarddascalete@gmail.com">
+<div class="field"><label for="message">Message</label><button data-copy="message">Copy message</button></div>
+<textarea id="message" readonly rows="8"></textarea>
+<div role="status"></div>
+<div class="choices"><a class="button" id="gmail" target="_blank" rel="noopener noreferrer">Open Gmail ↗</a><a class="button" id="mail">Open mail app</a></div>
+</dialog>
+<script>
+const requestLink=document.querySelector('.cv');
+const modal=document.querySelector('#request');
+const draft=new URL(requestLink.href);
+const message=document.querySelector('#message');
+message.value=draft.searchParams.get('body');
+document.querySelector('#mail').href=draft.href;
+document.querySelector('#gmail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(draft.pathname)+'&su='+encodeURIComponent(draft.searchParams.get('subject'))+'&body='+encodeURIComponent(message.value);
+const feedback=modal.querySelector('[role=status]');
+if(typeof modal.showModal==='function'){
+  requestLink.setAttribute('aria-haspopup','dialog');
+  requestLink.addEventListener('click',event=>{
+    event.preventDefault();
+    feedback.textContent='';
+    modal.showModal();
+  });
+}
+modal.querySelectorAll('[data-copy]').forEach(button=>{
+  button.addEventListener('click',async()=>{
+    const field=document.getElementById(button.dataset.copy);
+    try{
+      await navigator.clipboard.writeText(field.value);
+      feedback.textContent=field===message?'Message copied.':'Email address copied.';
+    }catch{
+      field.focus();
+      field.select();
+      feedback.textContent='Text selected. Use your device’s Copy command.';
+    }
+  });
+});
+</script>
 </body></html>
