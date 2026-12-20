@@ -4,7 +4,7 @@
 <title>Leonard Dascalete — QA Automation Engineer &amp; Product Co-Founder</title>
 <meta name="description" content="QA Lead at KAL ATM Software and co-founder of Robycal. Banking systems, test automation and mobile engineering in Bucharest, Romania.">
 <meta property="og:image" content="https://andu21x.github.io/leonard-color.jpg">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=local-1">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=meals-1">
 </head><body id="top">
 <header><div class="wrap"><a class="brand" href="#top" aria-label="Leonard Dascalete home">LD<span>.</span></a>
 <nav><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
@@ -38,14 +38,15 @@
 </section>
 <section class="wrap block" id="projects"><div class="label">02 &nbsp; / &nbsp; Projects</div><h2>Selected work</h2>
 <div class="cards">
-<article><div class="visual phones"><a href="robycal-home.png"><img loading="lazy" src="robycal-home.png" alt="View Robycal home screen with calories, macros and hydration"></a><a href="robycal-streak.png"><img loading="lazy" src="robycal-streak.png" alt="View Robycal Daily Streak and the Your Trail milestone map"></a></div>
+<article><div class="visual phones"><a href="robycal-meals.png"><img loading="lazy" src="robycal-meals.png" alt="View Robycal’s English food log with Chicken + Rice and Greek Yogurt + Banana"></a><a href="robycal-streak.png"><img loading="lazy" src="robycal-streak.png" alt="View Robycal Daily Streak and the Your Trail milestone map"></a></div>
 <h3>Robycal</h3><b>Software Engineer &amp; Co-Founder · 2025 – Present</b>
 <p>I co-founded Robycal and built its iOS and cloud features alongside the tools to test them. I ran automated checks across <strong>337,000+ nutrition profile combinations</strong> and built a benchmarking tool to catch regressions in AI meal logging.</p>
 <details><summary>How I measured AI accuracy</summary><p>I compared versions of the meal assistant using the same food descriptions. On a benchmark of 27 branded food responses, I improved correct product matches from <strong>6 to 25</strong>. I also replayed 41 conversations to check that changes didn’t break existing behaviour.</p><p>On the backend, I tested how Firebase handled interrupted requests, duplicate submissions and account switches to keep each user’s meals and workouts consistent.</p></details>
 <small>TypeScript · React · NativeScript · Firebase · Node.js</small></article>
 <article>
 <div class="visual mac">
-<video muted playsinline loop controls preload="metadata" poster="cursor-poster.jpg" aria-label="Cursor Helper demo. Right-click, then move left onto the glowing icon to open the menu." src="cursor-helper.mp4"></video>
+<video muted playsinline loop preload="metadata" poster="cursor-poster.jpg" aria-label="Cursor Helper demo. Right-click, then move left onto the glowing icon to open the menu." src="cursor-helper.mp4"></video>
+<button type="button" class="demo-toggle" aria-label="Play Cursor Helper demo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="play" d="M4 2v12l10-6Z"/><path class="pause" d="M3 2h4v12H3zm6 0h4v12H9z"/></svg></button>
 </div>
 <h3>Cursor Helper</h3><b>Independent project · macOS</b>
 <p>I built Cursor Helper so I can ask a question without leaving my editor. A right-click reveals a small glowing icon just to the left of the pointer. I glide over it to open the menu, then speak, type or snip part of the screen.</p>
@@ -125,6 +126,17 @@ modal.querySelectorAll('[data-copy]').forEach(button=>{
 </script>
 <script>
 const demo=document.querySelector('.mac video');
+const toggle=document.querySelector(".demo-toggle");
+function updateToggle(){
+  toggle.classList.toggle("playing",!demo.paused);
+  toggle.setAttribute("aria-label",(demo.paused?"Play":"Pause")+" Cursor Helper demo");
+}
+demo.addEventListener("play",updateToggle);
+demo.addEventListener("pause",updateToggle);
+toggle.addEventListener("click",()=>{
+  if(demo.paused){manualPause=false;demo.play().catch(updateToggle)}
+  else {manualPause=true;demo.pause()}
+});
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let visible=false, manualPause=false;
 function playback(){

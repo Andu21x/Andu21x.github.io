@@ -48,7 +48,7 @@ time{display:block;color:#54685e;font-size:14px;margin-top:8px}
 .phones>*{border:clamp(2px,.3vw,5px) solid #171925;flex:none;transform:rotate(-5deg);aspect-ratio:393/852;overflow:hidden}
 .phones a:last-child{transform:rotate(5deg)}
 .phones img{width:100%;height:100%;display:block}
-.mac{background:#e2e4f6}
+.mac{position:relative;background:#e2e4f6}
 .mac video{display:block;width:100%;height:100%;object-fit:contain}
 .cards p{margin:14px 0}
 .cards small{color:#53695d;margin-top:20px}
@@ -144,3 +144,8 @@ dialog [role=status]{min-height:34px;padding:6px 0;font-size:13px}
 .location time:not(:empty)::before{content:"";display:inline-block;height:10px;border-left:1px solid #b2bdb4;margin-right:9px}
 @media(max-width:760px){.location{margin-bottom:15px;font-size:13px}.location time{font-size:inherit}}
 @media(max-height:610px) and (max-width:380px){.intro h1{margin-bottom:8px}.location{margin-bottom:9px}}
+.demo-toggle{position:absolute;bottom:4px;right:4px;display:grid;place-items:center;background:transparent;border:0;width:44px;height:44px;cursor:pointer;color:white;border-radius:50%}
+.demo-toggle svg{background:#123d32e6;box-sizing:content-box;padding:8px;border-radius:50%}
+.demo-toggle:hover svg{background:var(--green)}
+.demo-toggle:focus-visible{outline:2px solid var(--ink)}
+.demo-toggle.playing .play,.demo-toggle:not(.playing) .pause{display:none}
